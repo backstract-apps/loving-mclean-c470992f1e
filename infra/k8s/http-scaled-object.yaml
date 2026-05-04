@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: loving-mclean-c470992f1e-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-east-1-backstractelb-d19e1d-coll-d8abcf62cfc84b69946215a4d0602951/ # e.g. /infallible-naveen-... loving-mclean-c470992f1e/
+  scaleTargetRef:
+    name: loving-mclean-c470992f1e-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: loving-mclean-c470992f1e-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
